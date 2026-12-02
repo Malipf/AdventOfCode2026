@@ -19,11 +19,14 @@ deleteDublicates n (x:xs) = if n == x then deleteDublicates n xs else x : delete
 
 results :: String -> (Int, Int)
 results input = (calculate . reverse $ input2, calculate input2)
-  where input2 = sortBy (comparing snd) . countConsequents . parseInput $ input
-        calculate = foldl1' (*) . take 3 . map fst
+  where input2 = map fst .sortBy (comparing snd) . countConsequents . parseInput $ input
+        calculate = foldl1' (*) . take 3
 
 main :: IO ()
 main = do 
-  [file] <- getArgs
-  content <- readFile file
-  print . results $ content
+  args <- getArgs
+  case args of
+    [file] -> do
+      content <- readFile file
+      print . results $ content
+    _ -> putStrLn "provide input file as argument"
